@@ -204,17 +204,17 @@
     /* 底部极简暗黑车机风控制栏 */
     .dock {
       position: fixed;
-      bottom: 16px;
+      bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 20;
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 8px;
+      gap: 4px;
+      padding: 4px 8px;
       border-radius: 999px;
-      background: rgba(10, 10, 14, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(10, 10, 14, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       max-width: calc(100vw - 16px);
@@ -223,15 +223,16 @@
 
     .dock button {
       flex-shrink: 0;
-      padding: 6px 12px;
+      padding: 5px 9px;
       border-radius: 999px;
       border: 1px solid transparent;
       background: transparent;
-      color: rgba(255, 255, 255, 0.72);
-      font-size: 11.5px;
-      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 11px;
+      letter-spacing: 0.04em;
       cursor: pointer;
       transition: all 0.25s ease;
+      white-space: nowrap;
     }
     .dock button:hover {
       color: #fff;
@@ -400,20 +401,20 @@
     <button id="exitWriteBtn">退出</button>
   </div>
 
-  <!-- 极简暗黑车机风底部栏 -->
+  <!-- 极简暗黑车机风底部栏（紧凑排版，车机一屏完整显示不截断） -->
   <div class="dock">
-    <button id="switchCarBtn">换车型</button>
-    <button id="sceneBtn">星空：璀璨银河</button>
-    <button id="fwThemeBtn">烟花：蓝紫星河</button>
+    <button id="switchCarBtn">车型</button>
+    <button id="sceneBtn">璀璨银河</button>
+    <button id="fwThemeBtn">蓝紫星河</button>
     <span class="sep"></span>
     <button id="cloudFwBtn">七彩祥云</button>
-    <button id="writeModeBtn">手写烟花</button>
-    <button id="textWishBtn">定制文字</button>
-    <button id="heartBtn">双星爱心</button>
-    <button id="warpBtn">穿越 2027</button>
+    <button id="writeModeBtn">手写</button>
+    <button id="textWishBtn">文字</button>
+    <button id="heartBtn">爱心</button>
+    <button id="warpBtn">2027</button>
     <span class="sep"></span>
-    <button id="plateBtn">改车牌</button>
-    <button id="soundBtn" class="active">音乐开</button>
+    <button id="plateBtn">车牌</button>
+    <button id="soundBtn" class="active">音乐</button>
     <button id="fullscreenBtn">全屏</button>
   </div>
 
@@ -1635,13 +1636,13 @@
       const sceneBtn = document.getElementById('sceneBtn');
       sceneBtn.addEventListener('click', () => {
         sceneIdx = (sceneIdx + 1) % SCENES.length;
-        sceneBtn.textContent = `星空：${SCENES[sceneIdx].name}`;
+        sceneBtn.textContent = SCENES[sceneIdx].name;
       });
 
       const fwThemeBtn = document.getElementById('fwThemeBtn');
       fwThemeBtn.addEventListener('click', () => {
         fwThemeIdx = (fwThemeIdx + 1) % FW_THEMES.length;
-        fwThemeBtn.textContent = `烟花：${FW_THEMES[fwThemeIdx].name}`;
+        fwThemeBtn.textContent = FW_THEMES[fwThemeIdx].name;
         explodeFilaments(W * 0.5, H * 0.32, getPal(0));
       });
 
@@ -1702,7 +1703,7 @@
       soundBtn.addEventListener('click', () => {
         initAudio();
         soundOn = !soundOn;
-        soundBtn.textContent = soundOn ? '音乐开' : '音乐关';
+        soundBtn.textContent = soundOn ? '音乐' : '静音';
         soundBtn.classList.toggle('active', soundOn);
         if (soundOn) bgmAudio.play().catch(() => {});
         else bgmAudio.pause();
